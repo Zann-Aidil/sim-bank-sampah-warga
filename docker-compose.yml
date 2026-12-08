@@ -1,0 +1,52 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bank_sampah_app
+    ports:
+      - "8080:80"
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: sim_bank_sampah
+      DB_USERNAME: bank_user
+      DB_PASSWORD: bank_pass_lokal
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    container_name: bank_sampah_db
+    restart: unless-stopped
+    ports:
+      - "33060:3306"
+    environment:
+      MYSQL_DATABASE: sim_bank_sampah
+      MYSQL_USER: bank_user
+      MYSQL_PASSWORD: bank_pass_lokal
+      MYSQL_ROOT_PASSWORD: root_lokal_dev
+    volumes:
+      - db_bank_sampah:/var/lib/mysql
+      - ./database/skema_manual.sql:/docker-entrypoint-initdb.d/01_skema_manual.sql:ro
+
+  phpmyadmin:
+    image: phpmyadmin:5.2
+    container_name: bank_sampah_pma
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      PMA_USER: bank_user
+      PMA_PASSWORD: bank_pass_lokal
+    depends_on:
+      - db
+
+volumes:
+  db_bank_sampah:

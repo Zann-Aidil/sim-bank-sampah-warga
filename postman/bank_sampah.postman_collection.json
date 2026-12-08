@@ -1,0 +1,113 @@
+{
+  "info": {
+    "name": "SIM Bank Sampah Warga API",
+    "description": "Koleksi pengujian endpoint CRUD nasabah, setoran timbangan, dan mutasi penarikan saldo tabungan RW.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "Daftar Nasabah per RT",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/nasabah?rt=RT 03 / RW 07",
+          "host": ["{{base_url}}"],
+          "path": ["nasabah"],
+          "query": [
+            {
+              "key": "rt",
+              "value": "RT 03 / RW 07"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Tambah Buku Tabungan Nasabah",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nomor_buku\": \"BSW-07-004\",\n  \"nama_lengkap\": \"Syahrul Harahap\",\n  \"lingkungan_rt\": \"RT 02 / RW 07\",\n  \"no_telepon\": \"081260449112\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/nasabah",
+          "host": ["{{base_url}}"],
+          "path": ["nasabah"]
+        }
+      }
+    },
+    {
+      "name": "Catat Setoran Timbangan (PLK / KRT / LGM / ORG)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nasabah_id\": 1,\n  \"kategori_sampah_id\": 1,\n  \"tanggal_setor\": \"2026-10-12\",\n  \"berat_kotor_kg\": 4.5,\n  \"catatan_petugas\": \"Botol PET bersih tanpa tutup\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/setoran",
+          "host": ["{{base_url}}"],
+          "path": ["setoran"]
+        }
+      }
+    },
+    {
+      "name": "Tarik Saldo Tabungan Warga",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tanggal_tarik\": \"2026-10-15\",\n  \"nominal_tarik\": 20000,\n  \"keterangan\": \"Penarikan kas bulanan pos RW 07\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/nasabah/1/penarikan",
+          "host": ["{{base_url}}"],
+          "path": ["nasabah", "1", "penarikan"]
+        }
+      }
+    }
+  ]
+}
