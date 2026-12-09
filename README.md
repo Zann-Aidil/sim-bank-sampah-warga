@@ -40,4 +40,4 @@ Jika menjalankan langsung di mesin lokal tanpa Docker:
 
 ## Lisensi
 
-Proyek ini dilisensikan di bawah [MIT License](LICENSE), hak cipta (c) 2026 Fauzan Aidil Luthfi.
+Proyek ini menggunakan [Apache License 2.0](LICENSE).
